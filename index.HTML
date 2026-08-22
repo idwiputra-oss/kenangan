@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan 3 Taun</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f0f0f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .message-container {
+            opacity: 0;
+            animation: fadeIn 3s forwards;
+            animation-delay: 1.5s;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.2);
+            border: 1px solid rgba(255, 105, 180, 0.1);
+            max-width: 80%;
+        }
+
+        h1 {
+            color: #ff85c0;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #cccccc;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message-container">
+        <h1>Selamat happy anniversary, Fitri</h1>
+        <p>
+            Dak terase kite lah 3 Tahun, Fitri, kalo dak putus 🤣<br><br>
+            Walupun langkah kite sekarang lah di jalur yang beda, tapi ari ni tetep ade ruang kecik di ingetan. <br><br>
+            Makaseh tuk segale cerite, tawa, kek waktu yang suah kite lewatin same-same. Ku arap ka selalu bahagia di manepun ka berade sekarang.<br><br>
+            Tetep semangat jalanin ari-ari ka. Semoge selalu sukses kek apepun yang tengah ka tuju ke depen e, kek jage diri baek-baek!
+        </p>
+    </div>
+
+    <script>
+        const flowers = ['🌸', '🌹', '🌺', '🌻', '🌷', '💮'];
+        
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            flower.style.left = Math.random() * 100 + 'vw';
+            
+            const animationDuration = Math.random() * 4 + 5;
+            flower.style.animationDuration = animationDuration + 's';
+            
+            flower.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            document.body.appendChild(flower);
+            
+            setTimeout(() => {
+                flower.remove();
+            }, animationDuration * 1000);
+        }
+
+        setInterval(createFlower, 400);
+    </script>
+</body>
+</html>
